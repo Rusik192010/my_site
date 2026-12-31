@@ -1,7 +1,7 @@
 import Item from "./Item"
 import useApi from "../hooks/useApi"
 
-const Items = () => {
+const Items = ({ activCart }) => {
     const { items, loading, error } = useApi()
     return (
         <>
@@ -21,6 +21,10 @@ const Items = () => {
 
             {error && (
                 <h2>Ошибка: {error}</h2>
+            )}
+
+            {activCart && (
+                <h2>Корзина</h2>
             )}
         </>
     )
