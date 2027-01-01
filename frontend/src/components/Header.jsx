@@ -1,6 +1,6 @@
-import Cart from '../../public/cart.svg'
+import Cart from '../assets/images/cart.svg'
 
-const Header = ({ setActivCart, activCart }) => {
+const Header = ({ setActivCart }) => {
     return (
         <header>
             <h1>Интернет магазин</h1>
