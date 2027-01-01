@@ -2,7 +2,7 @@ import Item from "./Item"
 import ItemCart from "./ItemCart"
 import useApi from "../hooks/useApi"
 
-const Items = ({ activCart, setCart, cart }) => {
+const Items = ({ activCart, setCart, cart, handleDeleteCart }) => {
     const { items, loading, error } = useApi()
     return (
         <>
@@ -38,6 +38,7 @@ const Items = ({ activCart, setCart, cart }) => {
                         {cart.map(item => (
                             <ItemCart
                                 list={item}
+                                handleDeleteCart={handleDeleteCart}
                             />
                         ))}
                     </ul>

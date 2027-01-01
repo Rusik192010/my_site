@@ -11,16 +11,20 @@ const App = () => {
     setActivCart(prevState => !prevState)
   }
 
-  console.log(typeof cart, cart)
-
   const handleSetCart = (cart) => {
     setCart(prev => [...prev, cart])
   }
 
+  const handleDeleteCart = (id) => {
+    setCart(prev => prev.filter(item => item.id !== id))
+  }
+
+  console.log(cart)
+
   return (
     <>
       <Header setActivCart={handleActivCart} />
-      <Items activCart={activCart} setCart={handleSetCart} cart={cart} />
+      <Items activCart={activCart} setCart={handleSetCart} cart={cart} handleDeleteCart={handleDeleteCart} />
     </>
   )
 }

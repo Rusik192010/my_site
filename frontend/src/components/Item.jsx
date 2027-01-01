@@ -6,7 +6,7 @@ const Item = ({ id, title, desc, price, image, setCart }) => {
             <p className="price__item">{price}</p>
             <p className="desc__item">{desc}</p>
             <button className="in__cart" onClick={() => {
-                setCart({title: title, desc: desc, price: price, image: image})
+                setCart({id: id, title: title, desc: desc, price: price, image: image})
             }}>В корзину</button>
         </li>
     )
