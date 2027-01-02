@@ -11,8 +11,14 @@ const App = () => {
     setActivCart(prevState => !prevState)
   }
 
-  const handleSetCart = (cart) => {
-    setCart(prev => [...prev, cart])
+  const handleSetCart = (product) => {
+    setCart(prev => {
+      if (prev.some(item => item.id === product.id)) {
+        return prev
+      } else {
+        return[...prev, product]
+      }
+    })
   }
 
   const handleDeleteCart = (id) => {
